@@ -1,0 +1,93 @@
+﻿@model List<VehicleCompare.MVCUI.Areas.Admin.Models.VehicleModel.VehicleModelListVm>
+
+@{
+    ViewData["Title"] = "Araç Modelleri";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Araç Modelleri</h2>
+
+        <a asp-area="Admin"
+           asp-controller="VehicleModel"
+           asp-action="Create"
+           class="btn btn-primary">
+            Yeni Araç Modeli Ekle
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz araç modeli eklenmemiş.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Marka</th>
+                    <th>Araç Türü</th>
+                    <th>Model Adı</th>
+                    <th>Durum</th>
+                    <th>Oluşturma Tarihi</th>
+                    <th style="width: 180px;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var vehicleModel in Model)
+                {
+                    <tr>
+                        <td>@vehicleModel.Id</td>
+                        <td>@vehicleModel.BrandName</td>
+                        <td>@vehicleModel.VehicleTypeName</td>
+                        <td>@vehicleModel.Name</td>
+                        <td>@vehicleModel.Status</td>
+                        <td>@vehicleModel.CreatedDate.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            <a asp-area="Admin"
+                               asp-controller="VehicleModel"
+                               asp-action="Edit"
+                               asp-route-id="@vehicleModel.Id"
+                               class="btn btn-warning btn-sm">
+                                Düzenle
+                            </a>
+
+                            <form asp-area="Admin"
+                                  asp-controller="VehicleModel"
+                                  asp-action="Delete"
+                                  asp-route-id="@vehicleModel.Id"
+                                  method="post"
+                                  class="d-inline">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Bu araç modelini silmek istediğinize emin misiniz?');">
+                                    Sil
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

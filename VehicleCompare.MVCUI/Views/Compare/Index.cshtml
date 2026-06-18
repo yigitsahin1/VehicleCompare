@@ -1,0 +1,353 @@
+﻿@model VehicleCompare.MVCUI.Models.Compare.ComparePageVm
+
+@{
+    ViewData["Title"] = "Araç Karşılaştır";
+
+    string GetShortVehicleName(string fullName)
+    {
+        if (string.IsNullOrWhiteSpace(fullName))
+        {
+            return "-";
+        }
+
+        string[] parts = fullName.Split(" - ");
+
+        if (parts.Length >= 5)
+        {
+            return $"{parts[0]} {parts[2]} {parts[3]}";
+        }
+
+        return fullName;
+    }
+
+    string firstVehicleShortName =
+        GetShortVehicleName(Model.FirstVehicleVersionName);
+
+    string secondVehicleShortName =
+        GetShortVehicleName(Model.SecondVehicleVersionName);
+
+    string GetAdvantageBadgeClass(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text) || text == "-")
+        {
+            return "vc-badge vc-badge-muted";
+        }
+
+        if (text.Contains("1. araç"))
+        {
+            return "vc-badge vc-badge-success";
+        }
+
+        if (text.Contains("2. araç"))
+        {
+            return "vc-badge vc-badge-blue";
+        }
+
+        if (text.Contains("Eşit"))
+        {
+            return "vc-badge vc-badge-muted";
+        }
+
+        return "vc-badge vc-badge-muted";
+    }
+
+    string GetResultText(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text) || text == "-")
+        {
+            return "Avantaj hesaplanmaz";
+        }
+
+        if (text.Contains("1. araç"))
+        {
+            return $"{firstVehicleShortName} avantajlı";
+        }
+
+        if (text.Contains("2. araç"))
+        {
+            return $"{secondVehicleShortName} avantajlı";
+        }
+
+        if (text.Contains("Eşit"))
+        {
+            return "Eşit";
+        }
+
+        return text;
+    }
+
+    int firstAdvantageCount = Model.Rows
+        .Count(x => x.AdvantageText.Contains("1. araç"));
+
+    int secondAdvantageCount = Model.Rows
+        .Count(x => x.AdvantageText.Contains("2. araç"));
+
+    int equalCount = Model.Rows
+        .Count(x => x.AdvantageText.Contains("Eşit"));
+
+    int neutralCount = Model.Rows
+        .Count(x => x.AdvantageText == "-");
+}
+
+<div class="container mt-5">
+
+    <div class="mb-4">
+        <h1 class="vc-page-title">
+            Araç Karşılaştır
+        </h1>
+
+        <p class="vc-page-subtitle">
+            İki araç seçerek teknik özelliklerini ayrı tablolar halinde incele.
+            Sonuç bölümünde avantajlı alanları araç isimleriyle görebilirsin.
+        </p>
+    </div>
+
+    <div class="vc-filter-panel mb-4">
+        <form asp-controller="Compare"
+              asp-action="Index"
+              method="get">
+
+            <div class="row align-items-end">
+                <div class="col-lg-5 mb-3">
+                    <label asp-for="FirstVehicleVersionId"
+                           class="form-label"></label>
+
+                    <select asp-for="FirstVehicleVersionId"
+                            asp-items="ViewBag.FirstVehicleVersions"
+                            class="form-select">
+                        <option value="0">1. araç versiyonu seçiniz</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-5 mb-3">
+                    <label asp-for="SecondVehicleVersionId"
+                           class="form-label"></label>
+
+                    <select asp-for="SecondVehicleVersionId"
+                            asp-items="ViewBag.SecondVehicleVersions"
+                            class="form-select">
+                        <option value="0">2. araç versiyonu seçiniz</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-2 mb-3">
+                    <button type="submit" class="btn btn-primary w-100">
+                        Karşılaştır
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @if (!Model.HasComparison)
+    {
+        <div class="vc-empty-state">
+            <h4 class="fw-bold mb-2">
+                Karşılaştırmaya başlamak için iki araç seç
+            </h4>
+
+            <p class="mb-0">
+                Araçları seçtikten sonra teknik özellikler ayrı tablolar
+                halinde listelenecek.
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="row mb-4 align-items-stretch">
+            <div class="col-md-5 mb-3">
+                <div class="vc-compare-vehicle-card">
+                    <div class="vc-vehicle-image-placeholder">
+                        Araç görseli
+                    </div>
+
+                    <h4 class="fw-bold mt-3 mb-0">
+                        @Model.FirstVehicleVersionName
+                    </h4>
+                </div>
+            </div>
+
+            <div class="col-md-2 mb-3 d-flex align-items-center justify-content-center">
+                <div class="vc-vs">
+                    VS
+                </div>
+            </div>
+
+            <div class="col-md-5 mb-3">
+                <div class="vc-compare-vehicle-card">
+                    <div class="vc-vehicle-image-placeholder">
+                        Araç görseli
+                    </div>
+
+                    <h4 class="fw-bold mt-3 mb-0">
+                        @Model.SecondVehicleVersionName
+                    </h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="row align-items-start">
+            <div class="col-lg-6 mb-4">
+                <div class="vc-spec-card">
+                    <h4 class="fw-bold mb-3">
+                        @firstVehicleShortName
+                    </h4>
+
+                    <table class="table table-bordered table-striped vc-detail-table">
+                        <thead>
+                            <tr>
+                                <th>Özellik</th>
+                                <th>Değer</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var categoryGroup in Model.Rows.GroupBy(x => x.CategoryName))
+                            {
+                                <tr class="vc-category-row">
+                                    <td colspan="2">
+                                        @categoryGroup.Key
+                                    </td>
+                                </tr>
+
+                                @foreach (var row in categoryGroup
+                                                        .OrderBy(x => x.SpecificationDisplayOrder)
+                                                        .ThenBy(x => x.SpecificationName))
+                                {
+                                    <tr>
+                                        <td class="vc-value-strong">
+                                            @row.SpecificationName
+                                        </td>
+
+                                        <td>
+                                            @row.FirstValue
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-lg-6 mb-4">
+                <div class="vc-spec-card">
+                    <h4 class="fw-bold mb-3">
+                        @secondVehicleShortName
+                    </h4>
+
+                    <table class="table table-bordered table-striped vc-detail-table">
+                        <thead>
+                            <tr>
+                                <th>Özellik</th>
+                                <th>Değer</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var categoryGroup in Model.Rows.GroupBy(x => x.CategoryName))
+                            {
+                                <tr class="vc-category-row">
+                                    <td colspan="2">
+                                        @categoryGroup.Key
+                                    </td>
+                                </tr>
+
+                                @foreach (var row in categoryGroup
+                                                        .OrderBy(x => x.SpecificationDisplayOrder)
+                                                        .ThenBy(x => x.SpecificationName))
+                                {
+                                    <tr>
+                                        <td class="vc-value-strong">
+                                            @row.SpecificationName
+                                        </td>
+
+                                        <td>
+                                            @row.SecondValue
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="vc-summary-box mt-2 mb-5">
+            <h4 class="fw-bold mb-3">
+                Karşılaştırma Özeti
+            </h4>
+
+            <p class="text-muted">
+                Bu özet, özellik tanımlarında belirlenen karşılaştırma davranışına göre
+                otomatik oluşturulur. Örneğin motor gücünde yüksek değer, yakıt
+                tüketiminde düşük değer avantajlı kabul edilir. Nötr alanlarda avantaj
+                hesaplanmaz.
+            </p>
+
+            <div class="row mb-4">
+                <div class="col-md-3 mb-2">
+                    <span class="vc-badge vc-badge-success w-100 justify-content-center">
+                        @firstVehicleShortName: @firstAdvantageCount
+                    </span>
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    <span class="vc-badge vc-badge-blue w-100 justify-content-center">
+                        @secondVehicleShortName: @secondAdvantageCount
+                    </span>
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    <span class="vc-badge vc-badge-muted w-100 justify-content-center">
+                        Eşit: @equalCount
+                    </span>
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    <span class="vc-badge vc-badge-muted w-100 justify-content-center">
+                        Nötr: @neutralCount
+                    </span>
+                </div>
+            </div>
+
+            <table class="table table-bordered table-striped vc-result-table">
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Sonuç</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var categoryGroup in Model.Rows.GroupBy(x => x.CategoryName))
+                    {
+                        <tr class="vc-category-row">
+                            <td colspan="2">
+                                @categoryGroup.Key
+                            </td>
+                        </tr>
+
+                        @foreach (var row in categoryGroup
+                                        .OrderBy(x => x.SpecificationDisplayOrder)
+                                        .ThenBy(x => x.SpecificationName))
+                        {
+                            <tr>
+                                <td class="vc-value-strong">
+                                    @row.SpecificationName
+                                </td>
+
+                                <td>
+                                    <span class="@GetAdvantageBadgeClass(row.AdvantageText)">
+                                        @GetResultText(row.AdvantageText)
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

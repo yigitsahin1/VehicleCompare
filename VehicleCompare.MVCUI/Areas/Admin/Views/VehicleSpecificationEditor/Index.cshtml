@@ -1,0 +1,203 @@
+﻿@model VehicleCompare.MVCUI.Areas.Admin.Models.VehicleSpecificationEditor.VehicleSpecificationEditorPageVm
+
+@{
+    ViewData["Title"] = "Araç Teknik Detay Yönetimi";
+}
+
+<div class="container mt-5">
+
+    <div class="mb-4">
+        <div class="vc-eyebrow">
+            Admin Paneli
+        </div>
+
+        <h1 class="vc-page-title">
+            Araç Teknik Detay Yönetimi
+        </h1>
+
+        <p class="vc-page-subtitle">
+            Araç versiyonu seçerek o araca ait tüm teknik özellikleri kategori
+            bazlı görüntüleyebilir ve tek ekrandan düzenleyebilirsin.
+        </p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="vc-filter-panel mb-4">
+        <form asp-area="Admin"
+              asp-controller="VehicleSpecificationEditor"
+              asp-action="Index"
+              method="get">
+
+            <div class="row align-items-end">
+                <div class="col-lg-10 mb-3">
+                    <label asp-for="VehicleVersionId"
+                           class="form-label"></label>
+
+                    <select asp-for="VehicleVersionId"
+                            asp-items="ViewBag.VehicleVersions"
+                            class="form-select">
+                        <option value="0">Araç versiyonu seçiniz</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-2 mb-3">
+                    <button type="submit" class="btn btn-primary w-100">
+                        Getir
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @if (!Model.HasSelectedVehicle)
+    {
+        <div class="vc-empty-state">
+            <h4 class="fw-bold mb-2">
+                Teknik detayları görmek için araç seç
+            </h4>
+
+            <p class="mb-0">
+                Araç seçildiğinde o araca ait tüm özellikler kategori kategori
+                listelenecek.
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="vc-summary-box">
+            <h5 class="fw-bold">
+                @Model.VehicleVersionName
+            </h5>
+
+            <p class="text-muted mb-0">
+                Aşağıdaki değerleri düzenleyip tek seferde kaydedebilirsin.
+                Boş bırakılan yeni değerler kaydedilmez.
+            </p>
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="VehicleSpecificationEditor"
+              asp-action="Save"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input asp-for="VehicleVersionId" type="hidden" />
+
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Özellik</th>
+                        <th>Değer Türü</th>
+                        <th>Birim</th>
+                        <th>Değer</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @{
+                        string? currentCategory = null;
+                    }
+
+                    @for (int i = 0; i < Model.Rows.Count; i++)
+                    {
+                        if (currentCategory != Model.Rows[i].CategoryName)
+                        {
+                            currentCategory = Model.Rows[i].CategoryName;
+
+                            <tr class="vc-category-row">
+                                <td colspan="4">
+                                    @currentCategory
+                                </td>
+                            </tr>
+                        }
+
+                    <tr>
+                        <td class="vc-value-strong">
+                            @Model.Rows[i].SpecificationName
+
+                            <input asp-for="Rows[i].SpecificationDefinitionId"
+                                   type="hidden" />
+
+                            <input asp-for="Rows[i].CategoryName"
+                                   type="hidden" />
+
+                            <input asp-for="Rows[i].CategoryDisplayOrder"
+                                   type="hidden" />
+
+                            <input asp-for="Rows[i].SpecificationName"
+                                   type="hidden" />
+
+                            <input asp-for="Rows[i].SpecificationDisplayOrder"
+                                   type="hidden" />
+
+                            <input asp-for="Rows[i].Unit"
+                                   type="hidden" />
+
+                            <input asp-for="Rows[i].ValueType"
+                                   type="hidden" />
+
+                            <input asp-for="Rows[i].ValueTypeName"
+                                   type="hidden" />
+                        </td>
+
+                        <td>
+                            @Model.Rows[i].ValueTypeName
+                        </td>
+
+                        <td>
+                            @(string.IsNullOrWhiteSpace(Model.Rows[i].Unit)
+                                                    ? "-"
+                                                    : Model.Rows[i].Unit)
+                    </td>
+
+                            <td>
+                        @if (Model.Rows[i].ValueType == 1)
+                                {
+                                    <input asp-for="Rows[i].TextValue"
+                                           class="form-control"
+                                           placeholder="Metin değeri" />
+                                }
+                                else if (Model.Rows[i].ValueType == 2)
+                                {
+                                    <input asp-for="Rows[i].NumericValue"
+                                           class="form-control"
+                                           step="0.0001"
+                                           placeholder="Sayısal değer" />
+                                }
+                                else if (Model.Rows[i].ValueType == 3)
+                                {
+                                    <select asp-for="Rows[i].BooleanValue"
+                                            class="form-select">
+                                        <option value="">Seçiniz</option>
+                                        <option value="true">Evet</option>
+                                        <option value="false">Hayır</option>
+                                    </select>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="d-flex justify-content-end mb-5">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    Tümünü Kaydet
+                </button>
+            </div>
+        </form>
+    }
+</div>

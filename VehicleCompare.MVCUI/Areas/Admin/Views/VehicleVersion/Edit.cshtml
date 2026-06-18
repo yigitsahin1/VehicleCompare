@@ -1,0 +1,66 @@
+﻿@model VehicleCompare.MVCUI.Areas.Admin.Models.VehicleVersion.VehicleVersionEditVm
+
+@{
+    ViewData["Title"] = "Araç Versiyonu Düzenle";
+}
+
+<div class="container mt-4">
+    <h2>Araç Versiyonu Düzenle</h2>
+
+    <form asp-area="Admin"
+          asp-controller="VehicleVersion"
+          asp-action="Edit"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input asp-for="Id" type="hidden" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="VehicleModelId" class="form-label"></label>
+            <select asp-for="VehicleModelId"
+                    asp-items="ViewBag.VehicleModels"
+                    class="form-select">
+                <option value="0">Araç modeli seçiniz</option>
+            </select>
+            <span asp-validation-for="VehicleModelId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ModelYear" class="form-label"></label>
+            <input asp-for="ModelYear" class="form-control" />
+            <span asp-validation-for="ModelYear" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ImageUrl" class="form-label"></label>
+            <input asp-for="ImageUrl" class="form-control" />
+            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Güncelle
+        </button>
+
+        <a asp-area="Admin"
+           asp-controller="VehicleVersion"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Listeye Dön
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

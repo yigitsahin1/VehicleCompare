@@ -1,0 +1,101 @@
+﻿@model List<VehicleCompare.MVCUI.Areas.Admin.Models.SpecificationDefinition.SpecificationDefinitionListVm>
+
+@{
+    ViewData["Title"] = "Özellik Tanımları";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Özellik Tanımları</h2>
+
+        <a asp-area="Admin"
+           asp-controller="SpecificationDefinition"
+           asp-action="Create"
+           class="btn btn-primary">
+            Yeni Özellik Tanımı Ekle
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz özellik tanımı eklenmemiş.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Araç Türü</th>
+                    <th>Kategori</th>
+                    <th>Özellik</th>
+                    <th>Birim</th>
+                    <th>Değer Türü</th>
+                    <th>Karşılaştırma</th>
+                    <th>Sıra</th>
+                    <th>Durum</th>
+                    <th>Oluşturma Tarihi</th>
+                    <th style="width: 180px;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var definition in Model)
+                {
+                    <tr>
+                        <td>@definition.Id</td>
+                        <td>@definition.VehicleTypeName</td>
+                        <td>@definition.CategoryName</td>
+                        <td>@definition.Name</td>
+                        <td>@definition.Unit</td>
+                        <td>@definition.ValueTypeName</td>
+                        <td>@definition.ComparisonBehaviorName</td>
+                        <td>@definition.DisplayOrder</td>
+                        <td>@definition.Status</td>
+                        <td>@definition.CreatedDate.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            <a asp-area="Admin"
+                               asp-controller="SpecificationDefinition"
+                               asp-action="Edit"
+                               asp-route-id="@definition.Id"
+                               class="btn btn-warning btn-sm">
+                                Düzenle
+                            </a>
+
+                            <form asp-area="Admin"
+                                  asp-controller="SpecificationDefinition"
+                                  asp-action="Delete"
+                                  asp-route-id="@definition.Id"
+                                  method="post"
+                                  class="d-inline">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Bu özellik tanımını silmek istediğinize emin misiniz?');">
+                                    Sil
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

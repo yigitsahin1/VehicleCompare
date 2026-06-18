@@ -1,0 +1,64 @@
+﻿@model VehicleCompare.MVCUI.Areas.Admin.Models.VehicleModel.VehicleModelEditVm
+
+@{
+    ViewData["Title"] = "Araç Modeli Düzenle";
+}
+
+<div class="container mt-4">
+    <h2>Araç Modeli Düzenle</h2>
+
+    <form asp-area="Admin"
+          asp-controller="VehicleModel"
+          asp-action="Edit"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input asp-for="Id" type="hidden" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="BrandId" class="form-label"></label>
+            <select asp-for="BrandId"
+                    asp-items="ViewBag.Brands"
+                    class="form-select">
+                <option value="0">Marka seçiniz</option>
+            </select>
+            <span asp-validation-for="BrandId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="VehicleTypeId" class="form-label"></label>
+            <select asp-for="VehicleTypeId"
+                    asp-items="ViewBag.VehicleTypes"
+                    class="form-select">
+                <option value="0">Araç türü seçiniz</option>
+            </select>
+            <span asp-validation-for="VehicleTypeId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Güncelle
+        </button>
+
+        <a asp-area="Admin"
+           asp-controller="VehicleModel"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Listeye Dön
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,213 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container mt-5">
+
+    <section class="vc-hero mb-5">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <div class="vc-eyebrow">
+                    Akıllı Araç Karşılaştırma Platformu
+                </div>
+
+                <h1 class="vc-hero-title">
+                    Araçları sadece listeleme,
+                    <span class="vc-gradient-text">analiz ederek karşılaştır.</span>
+                </h1>
+
+                <p class="vc-hero-text mt-4">
+                    Marka, model ve versiyon seçerek araçların motor, yakıt,
+                    güvenlik ve donanım özelliklerini yan yana incele.
+                    Avantajlı alanları otomatik gör.
+                </p>
+
+                <div class="mt-4">
+                    <a asp-controller="Compare"
+                       asp-action="Index"
+                       class="btn btn-primary btn-lg me-2">
+                        Karşılaştırmaya Başla
+                    </a>
+
+                    <a asp-area="Admin"
+                       asp-controller="Dashboard"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary btn-lg">
+                        Admin Paneli
+                    </a>
+                </div>
+
+                <div class="vc-stat-row">
+                    <div class="vc-stat">
+                        <strong>Yönetilebilir</strong>
+                        <span>Admin panelden veri girişi</span>
+                    </div>
+
+                    <div class="vc-stat">
+                        <strong>Analiz</strong>
+                        <span>Otomatik avantaj hesabı</span>
+                    </div>
+
+                    <div class="vc-stat">
+                        <strong>Genişletilebilir</strong>
+                        <span>Otomobil + motosiklet uyumlu</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 mt-4 mt-lg-0">
+                <div class="vc-compare-card">
+                    <div class="mb-3">
+                        <span class="vc-badge vc-badge-blue">
+                            Demo Karşılaştırma
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="vc-car-pill">
+                            <div class="fw-bold text-white">Clio 2025</div>
+                            <small class="text-muted">1.0 TCe Evolution</small>
+                        </div>
+
+                        <div class="vc-vs">VS</div>
+
+                        <div class="vc-car-pill text-end">
+                            <div class="fw-bold text-white">Fluence 2016</div>
+                            <small class="text-muted">1.5 dCi Touch</small>
+                        </div>
+                    </div>
+
+                    <div class="vc-metric">
+                        <span>Motor Gücü</span>
+                        <strong>90 hp vs 110 hp</strong>
+                    </div>
+
+                    <div class="vc-metric">
+                        <span>Yakıt Tüketimi</span>
+                        <strong>5.2 vs 4.8 lt</strong>
+                    </div>
+
+                    <div class="vc-metric">
+                        <span>ABS</span>
+                        <strong>Evet vs Evet</strong>
+                    </div>
+
+                    <div class="mt-4 d-flex flex-wrap gap-2">
+                        <span class="vc-badge vc-badge-success">
+                            Performans: 2. araç
+                        </span>
+
+                        <span class="vc-badge vc-badge-blue">
+                            Yakıt: 2. araç
+                        </span>
+
+                        <span class="vc-badge vc-badge-muted">
+                            Güvenlik: eşit
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="row text-center mb-5">
+        <div class="col-md-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h4 class="fw-bold">Marka</h4>
+                    <p class="text-muted mb-0">
+                        Araç markalarını yönet.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h4 class="fw-bold">Model</h4>
+                    <p class="text-muted mb-0">
+                        Marka bazlı modeller oluştur.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h4 class="fw-bold">Versiyon</h4>
+                    <p class="text-muted mb-0">
+                        Yıl ve donanım bazlı versiyon ekle.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h4 class="fw-bold">Analiz</h4>
+                    <p class="text-muted mb-0">
+                        Teknik verilere göre avantajları gör.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <span class="vc-badge vc-badge-blue mb-3">
+                        Teknik Veri
+                    </span>
+
+                    <h5 class="fw-bold">Dinamik Özellik Yönetimi</h5>
+
+                    <p class="text-muted">
+                        Motor gücü, tork, yakıt tüketimi, güvenlik ve konfor
+                        gibi özellikler admin panelinden yönetilebilir.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <span class="vc-badge vc-badge-success mb-3">
+                        Akıllı Karşılaştırma
+                    </span>
+
+                    <h5 class="fw-bold">Avantaj Hesaplama</h5>
+
+                    <p class="text-muted">
+                        Yüksek değer, düşük değer veya evet/hayır tipindeki
+                        özelliklere göre avantajlı araç otomatik belirlenir.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <span class="vc-badge vc-badge-muted mb-3">
+                        Genişletilebilir
+                    </span>
+
+                    <h5 class="fw-bold">Geleceğe Açık Mimari</h5>
+
+                    <p class="text-muted">
+                        Sistem ileride motosiklet, Excel veri aktarımı,
+                        kullanıcı girişi ve gerçek veri entegrasyonu için
+                        geliştirilebilir.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

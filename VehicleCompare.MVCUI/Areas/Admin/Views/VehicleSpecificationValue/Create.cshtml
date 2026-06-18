@@ -1,0 +1,91 @@
+﻿@model VehicleCompare.MVCUI.Areas.Admin.Models.VehicleSpecificationValue.VehicleSpecificationValueCreateVm
+
+@{
+    ViewData["Title"] = "Yeni Araç Özellik Değeri Ekle";
+}
+
+<div class="container mt-4">
+    <h2>Yeni Araç Özellik Değeri Ekle</h2>
+
+    <div class="alert alert-info">
+        Seçtiğin özellik tanımının değer türüne göre sadece ilgili alanı doldur:
+        Metin, Sayısal veya Evet / Hayır.
+    </div>
+
+    <form asp-area="Admin"
+          asp-controller="VehicleSpecificationValue"
+          asp-action="Create"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="VehicleVersionId" class="form-label"></label>
+            <select asp-for="VehicleVersionId"
+                    asp-items="ViewBag.VehicleVersions"
+                    class="form-select">
+                <option value="0">Araç versiyonu seçiniz</option>
+            </select>
+            <span asp-validation-for="VehicleVersionId"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="SpecificationDefinitionId"
+                   class="form-label"></label>
+            <select asp-for="SpecificationDefinitionId"
+                    asp-items="ViewBag.SpecificationDefinitions"
+                    class="form-select">
+                <option value="0">Özellik tanımı seçiniz</option>
+            </select>
+            <span asp-validation-for="SpecificationDefinitionId"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="TextValue" class="form-label"></label>
+            <input asp-for="TextValue" class="form-control" />
+            <span asp-validation-for="TextValue"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="NumericValue" class="form-label"></label>
+            <input asp-for="NumericValue"
+                   class="form-control"
+                   step="0.0001" />
+            <span asp-validation-for="NumericValue"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="BooleanValue" class="form-label"></label>
+            <select asp-for="BooleanValue" class="form-select">
+                <option value="">Seçiniz</option>
+                <option value="true">Evet</option>
+                <option value="false">Hayır</option>
+            </select>
+            <span asp-validation-for="BooleanValue"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Kaydet
+        </button>
+
+        <a asp-area="Admin"
+           asp-controller="VehicleSpecificationValue"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Listeye Dön
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

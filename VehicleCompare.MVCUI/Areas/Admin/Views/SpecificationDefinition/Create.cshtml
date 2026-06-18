@@ -1,0 +1,97 @@
+﻿@model VehicleCompare.MVCUI.Areas.Admin.Models.SpecificationDefinition.SpecificationDefinitionCreateVm
+
+@{
+    ViewData["Title"] = "Yeni Özellik Tanımı Ekle";
+}
+
+<div class="container mt-4">
+    <h2>Yeni Özellik Tanımı Ekle</h2>
+
+    <form asp-area="Admin"
+          asp-controller="SpecificationDefinition"
+          asp-action="Create"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="SpecificationCategoryId" class="form-label"></label>
+            <select asp-for="SpecificationCategoryId"
+                    asp-items="ViewBag.SpecificationCategories"
+                    class="form-select">
+                <option value="0">Özellik kategorisi seçiniz</option>
+            </select>
+            <span asp-validation-for="SpecificationCategoryId"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <input asp-for="Description" class="form-control" />
+            <span asp-validation-for="Description"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Unit" class="form-label"></label>
+            <input asp-for="Unit" class="form-control" />
+            <span asp-validation-for="Unit"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DisplayOrder" class="form-label"></label>
+            <input asp-for="DisplayOrder" class="form-control" />
+            <span asp-validation-for="DisplayOrder"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ValueType" class="form-label"></label>
+            <select asp-for="ValueType"
+                    asp-items="ViewBag.ValueTypes"
+                    class="form-select">
+                <option value="0">Değer türü seçiniz</option>
+            </select>
+            <span asp-validation-for="ValueType"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ComparisonBehavior" class="form-label"></label>
+            <select asp-for="ComparisonBehavior"
+                    asp-items="ViewBag.ComparisonBehaviors"
+                    class="form-select">
+                <option value="0">Karşılaştırma davranışı seçiniz</option>
+            </select>
+            <span asp-validation-for="ComparisonBehavior"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Kaydet
+        </button>
+
+        <a asp-area="Admin"
+           asp-controller="SpecificationDefinition"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Listeye Dön
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

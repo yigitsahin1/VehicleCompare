@@ -1,0 +1,187 @@
+﻿@model VehicleCompare.MVCUI.Areas.Admin.Models.Dashboard.DashboardIndexVm
+
+@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<div class="container mt-5">
+
+    <div class="mb-4">
+        <div class="vc-eyebrow">
+            Yönetim Alanı
+        </div>
+
+        <h1 class="vc-page-title">
+            Admin Paneli
+        </h1>
+
+        <p class="vc-page-subtitle">
+            Araç karşılaştırma sistemindeki marka, model, versiyon ve teknik
+            özellik verilerini buradan yönetebilirsin.
+        </p>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="vc-dashboard-stat">
+                <span>Marka</span>
+                <strong>@Model.BrandCount</strong>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="vc-dashboard-stat">
+                <span>Model</span>
+                <strong>@Model.VehicleModelCount</strong>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="vc-dashboard-stat">
+                <span>Versiyon</span>
+                <strong>@Model.VehicleVersionCount</strong>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="vc-dashboard-stat">
+                <span>Teknik Değer</span>
+                <strong>@Model.VehicleSpecificationValueCount</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="vc-admin-section mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h3 class="fw-bold mb-1">
+                    Önerilen Yönetim Ekranı
+                </h3>
+
+                <p class="text-muted mb-0">
+                    Araçların teknik özelliklerini en kolay bu ekrandan
+                    yönetebilirsin.
+                </p>
+            </div>
+        </div>
+
+        <div class="vc-admin-highlight-card">
+            <div>
+                <span class="vc-badge vc-badge-success mb-3">
+                    Tavsiye Edilen
+                </span>
+
+                <h4 class="fw-bold">
+                    Araç Teknik Detay Yönetimi
+                </h4>
+
+                <p class="text-muted mb-0">
+                    Bir araç versiyonu seçerek motor gücü, tork, yakıt tüketimi,
+                    ABS, ESP ve bagaj hacmi gibi teknik değerleri tek ekrandan
+                    düzenle.
+                </p>
+            </div>
+
+            <a asp-area="Admin"
+               asp-controller="VehicleSpecificationEditor"
+               asp-action="Index"
+               class="btn btn-primary">
+                Teknik Detayları Yönet
+            </a>
+        </div>
+    </div>
+
+    <div class="vc-admin-section mb-4">
+        <h3 class="fw-bold mb-3">
+            Temel Veri Yönetimi
+        </h3>
+
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <a asp-area="Admin"
+                   asp-controller="VehicleType"
+                   asp-action="Index"
+                   class="vc-admin-card">
+                    <span>Araç Türleri</span>
+                    <strong>@Model.VehicleTypeCount</strong>
+                    <small>Otomobil, motosiklet vb.</small>
+                </a>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <a asp-area="Admin"
+                   asp-controller="Brand"
+                   asp-action="Index"
+                   class="vc-admin-card">
+                    <span>Markalar</span>
+                    <strong>@Model.BrandCount</strong>
+                    <small>Renault, Toyota, Honda vb.</small>
+                </a>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <a asp-area="Admin"
+                   asp-controller="VehicleModel"
+                   asp-action="Index"
+                   class="vc-admin-card">
+                    <span>Modeller</span>
+                    <strong>@Model.VehicleModelCount</strong>
+                    <small>Clio, Corolla, Civic vb.</small>
+                </a>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <a asp-area="Admin"
+                   asp-controller="VehicleVersion"
+                   asp-action="Index"
+                   class="vc-admin-card">
+                    <span>Versiyonlar</span>
+                    <strong>@Model.VehicleVersionCount</strong>
+                    <small>Yıl ve donanım bazlı kayıtlar.</small>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="vc-admin-section mb-5">
+        <h3 class="fw-bold mb-3">
+            Teknik Özellik Yönetimi
+        </h3>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <a asp-area="Admin"
+                   asp-controller="SpecificationCategory"
+                   asp-action="Index"
+                   class="vc-admin-card">
+                    <span>Özellik Kategorileri</span>
+                    <strong>@Model.SpecificationCategoryCount</strong>
+                    <small>Motor, yakıt, güvenlik vb.</small>
+                </a>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <a asp-area="Admin"
+                   asp-controller="SpecificationDefinition"
+                   asp-action="Index"
+                   class="vc-admin-card">
+                    <span>Özellik Tanımları</span>
+                    <strong>@Model.SpecificationDefinitionCount</strong>
+                    <small>Beygir gücü, tork, ABS vb.</small>
+                </a>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <a asp-area="Admin"
+                   asp-controller="VehicleSpecificationValue"
+                   asp-action="Index"
+                   class="vc-admin-card vc-admin-card-muted">
+                    <span>Ham Teknik Değer Listesi</span>
+                    <strong>@Model.VehicleSpecificationValueCount</strong>
+                    <small>Gelişmiş/veri kontrol ekranı.</small>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
